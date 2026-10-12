@@ -1,108 +1,124 @@
 /* --- Root Variables for the Color Palette --- */
 :root {
-  --bg-color: #1a1b1e;      /* Deep, dark grey background */
-  --text-primary: #a9b7c6;  /* Softer grey for body text */
-  --accent-orange: #ff9800; /* Bright orange for headers and elements */
-  --card-bg: #212529;      /* Slightly lighter card background */
-  --border-color: #3e444b;  /* Dark line color */
+  --bg-color: #161719;      /* Dark grey background */
+  --text-primary: #d1d5db;  /* Clean, readable light grey for body text */
+  --accent-orange: #ff9800; /* Signature orange accents */
+  --card-bg: #1f2329;      /* Card background */
+  --border-color: #333842;  /* Subtle border color */
 }
 
 /* --- Global Modern Layout --- */
 body {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace; /* Modern Terminal Fonts */
-  line-height: 1.8;
+  /* Sans-serif system font stack for clean readability */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
   color: var(--text-primary);
   background-color: var(--bg-color);
   max-width: 800px;
   margin: 0 auto;
   padding: 60px 20px;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* --- Content Container ('Modern Card') --- */
+/* --- Content Container --- */
 #content {
   background: var(--card-bg);
-  padding: 50px;
+  padding: 48px;
   border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   border: 1px solid var(--border-color);
 }
 
 /* --- Typography --- */
 
-/* Headers (Applied to H1, H2, H3 from Markdown) */
+/* Headers remain monospace for that modern tech aesthetic */
 h1, h2, h3, h4 {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
   color: var(--accent-orange);
   font-weight: 700;
   margin-top: 1.5em;
-  border-bottom: 2px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
   padding-bottom: 0.3em;
+  letter-spacing: -0.02em;
 }
 
-h1 { font-size: 2.2em; border-bottom-width: 3px;}
-h2 { font-size: 1.8em; }
-h3 { font-size: 1.4em; }
+h1 { font-size: 2em; }
+h2 { font-size: 1.5em; }
+h3 { font-size: 1.2em; }
 
-/* Links (applied to [link text](url) in Markdown) */
+/* Links */
 a {
   color: var(--accent-orange);
   text-decoration: none;
-  border-bottom: 1px dashed var(--accent-orange);
-  transition: opacity 0.2s;
+  border-bottom: 1px solid rgba(255, 152, 0, 0.4);
+  transition: border-color 0.2s ease, opacity 0.2s ease;
 }
+
 a:hover {
-  opacity: 0.8;
+  border-bottom-color: var(--accent-orange);
+  opacity: 0.9;
 }
 
 /* Paragraph Text */
 p {
-  margin-bottom: 1.5em;
-  opacity: 0.9;
+  margin-bottom: 1.25em;
 }
 
-/* --- Code Styling (Inline & Block) --- */
+/* --- Code & Monospace Elements --- */
 
-/* Code Blocks (```sh ... ``` in Markdown) */
+/* Code Blocks */
 pre {
-  background-color: rgba(255, 255, 255, 0.05);
-  padding: 20px;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  background-color: #111317;
+  padding: 18px 20px;
   border-radius: 8px;
   overflow-x: auto;
   border: 1px solid var(--border-color);
-  font-size: 0.95em;
-  color: #c9d1d9; /* Lighter syntax color */
-}
-
-/* Style prompt characters (requires special input in markdown) */
-pre code .sh-prompt { color: #888; }
-pre code .sh-user { color: #2e7d32; } /* Green user */
-pre code .sh-command { color: #fdfdfd; } /* White command */
-
-/* Inline Code (`code` in Markdown) */
-:not(pre) > code {
-  background-color: rgba(255, 152, 0, 0.15);
-  color: var(--accent-orange);
-  padding: 0.2em 0.5em;
-  border-radius: 4px;
   font-size: 0.9em;
+  line-height: 1.6;
 }
 
-/* Lists and Quotes */
+pre code {
+  color: #e6edf3;
+}
+
+/* Custom Prompt Highlights in Code Blocks */
+pre code .sh-prompt { color: #6e7681; }
+pre code .sh-user { color: var(--accent-orange); }
+pre code .sh-command { color: #ffffff; }
+
+/* Inline Code */
+:not(pre) > code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  background-color: rgba(255, 152, 0, 0.12);
+  color: var(--accent-orange);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+/* Lists & Quotes */
 ul, ol {
-  margin-bottom: 1.5em;
+  margin-bottom: 1.25em;
   padding-left: 1.5em;
 }
 
-blockquote {
-  border-left: 4px solid var(--accent-orange);
-  color: #888;
-  padding: 10px 20px;
-  margin: 0 0 1.5em 0;
-  background: rgba(255, 152, 0, 0.03);
+li {
+  margin-bottom: 0.4em;
 }
 
-/* Horizontal Line */
+blockquote {
+  border-left: 3px solid var(--accent-orange);
+  color: #9da5b4;
+  padding: 8px 16px;
+  margin: 0 0 1.25em 0;
+  background: rgba(255, 152, 0, 0.03);
+  border-radius: 0 6px 6px 0;
+}
+
 hr {
   border: 0;
-  border-top: 2px solid var(--border-color);
-  margin: 3em 0;
+  border-top: 1px solid var(--border-color);
+  margin: 2.5em 0;
 }
